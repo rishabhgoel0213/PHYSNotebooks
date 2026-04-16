@@ -1,0 +1,130 @@
+% ****** Start of file Phys405 Template.tex ******
+%
+%   This file uses Version 4.2a of REVTeX by APS, December 2014
+%
+%   Copyright (c) 2014 The American Physical Society.
+%
+%   See the REVTeX 4 README file for restrictions and more information.
+%
+% TeX'ing this file requires that you have AMS-LaTeX 2.0 installed
+% as well as the rest of the prerequisites for REVTeX 4.2
+%
+% See the REVTeX 4 README file
+% It also requires running BibTeX. The commands are as follows:
+%
+%  1)  latex apssamp.tex
+%  2)  bibtex apssamp
+%  3)  latex apssamp.tex
+%  4)  latex apssamp.tex
+%
+\documentclass[%
+ reprint,
+%superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose,
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+%\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+%\usepackage[showframe,%Uncomment any one of the following lines to test
+%%scale=0.7, marginratio={1:1, 2:3}, ignoreall,% default settings
+%%text={7in,10in},centering,
+%%margin=1.5in,
+%%total={6.5in,8.75in}, top=1.2in, left=0.9in, includefoot,
+%%height=10in,a5paper,hmargin={3cm,0.8in},
+%]{geometry}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+
+\title{Lab 7 Report Outline: LRC Resonant Circuit}
+
+\author{Rishabh Goel}%
+\affiliation{%
+ University of Maryland, College Park
+}%
+
+\date{\today}% It is always \today, today,
+             %  but any date may be explicitly specified
+
+\begin{abstract}
+The Lab 7 series LRC circuit was used to measure the resonance frequency, the quality factor, and the frequency dependence of the component voltages and phase shift. The resonance was first estimated from the phase behavior between the source voltage and the resistor voltage, giving $f_{0,\mathrm{meas}} \approx 4.85 \times 10^3\,\mathrm{Hz}$ for the original component set, and a half-power bandwidth measurement gave $Q_{\mathrm{approx}} \approx 7.70$. For the full resonance-curve study, the equipment was changed, so the component-based prediction became $f_{0,\mathrm{theory}} \approx 5.153 \times 10^3\,\mathrm{Hz}$ and $Q_{\mathrm{theory}} \approx 10.22$. Fits to the measured voltage amplitudes gave $f_{0,C} \approx 5188\,\mathrm{Hz}$, $f_{0,L} \approx 5177\,\mathrm{Hz}$, and $f_{0,R} \approx 5177\,\mathrm{Hz}$ with corresponding quality factors $Q_C \approx 8.53$, $Q_L \approx 8.44$, and $Q_R \approx 8.43$, while the phase fit yielded $f_{0,\phi} \approx 5175\,\mathrm{Hz}$ and $Q_\phi \approx 10.08$. The results showed close agreement among the fitted resonance frequencies and with the updated theoretical prediction, and they showed that the phase fit provided the quality factor closest to the component-based estimate.
+\end{abstract}
+
+%\keywords{Suggested keywords}%Use showkeys class option if keyword
+                              %display desired
+\maketitle
+
+%\tableofcontents
+
+\section{\label{sec:intro}Introduction}
+This section would introduce the series LRC circuit as an electrical analog of a driven harmonic oscillator and state that the experiment measures $f_0$, $Q$, and the frequency dependence of the component voltages and phase shift.
+
+\section{\label{sec:theory}Theory}
+This section would present the standard series-LRC expressions for the resonance frequency and quality factor, define the voltage and phase models used for the nonlinear fits, and note that the updated component values $L=99.9\,\mathrm{mH}$ and $C=9.55\,\mathrm{nF}$ give $f_{0,\mathrm{theory}} \approx 5153\,\mathrm{Hz}$ and $Q_{\mathrm{theory}} \approx 10.22$.
+
+\section{\label{sec:setup}Experimental Setup and Procedure}
+This section would describe the WaveGen-driven series resistor-inductor-capacitor circuit, explain that resonance was first located by sweeping frequency until the phase shift between $V_S$ and $V_R$ was approximately zero, and note that the full resonance curve was then sampled at 18 frequencies from $0.5f_0$ to $2.0f_0$ with $\Delta t$ converted to phase through $\phi = 2\pi f \Delta t$.
+
+\begin{figure}[b]
+\includegraphics[width=0.8\linewidth]{report_figures/circuit.png}
+\caption{\label{fig:circuit} Circuit diagram reproduced from the Lab 7 manual for the series LRC resonant circuit. The purpose of this circuit was to study electrical resonance and bandwidth by driving the series resistor, inductor, and capacitor with an AC source and then measuring the peak-to-peak voltages across the circuit elements together with the phase shift between the source voltage and the resistor voltage. The diagram shows the AC source and the three idealized components $R$, $L$, and $C$ that set the resonant response.}
+\end{figure}
+
+\section{\label{sec:bandwidth}Resonance and Bandwidth Estimate}
+This section would report the original component-based prediction $f_{0,\mathrm{theory}} \approx 4858\,\mathrm{Hz}$ and $Q_{\mathrm{theory}} \approx 9.58$ together with the phase-zeroing estimate $f_{0,\mathrm{meas}} \approx 4850\,\mathrm{Hz}$ and the half-power result $Q_{\mathrm{approx}} \approx 7.70$, then compare those values and comment on the uncertainty in the bandwidth estimate.
+
+\section{\label{sec:data}Amplitude and Phase Measurements}
+This section would present the measured voltage and phase data, show the expected transfer of voltage from the capacitor at low frequency to the inductor at high frequency, and summarize how the nonlinear fits determine $f_0$ and $Q$.
+
+\begin{figure}[t]
+\includegraphics[width=0.95\linewidth]{report_figures/voltage_plot.png}
+\caption{\label{fig:voltagedata} Measured peak-to-peak voltages across the circuit elements as functions of drive frequency. The legend identifies the three plotted data sets: observed resistor voltage, observed capacitor voltage, and observed inductor voltage. These data were interpreted as the raw resonance curves of the circuit, showing capacitor-dominated behavior at low frequency and inductor-dominated behavior at high frequency, with the resonance region centered near $5.18\,\mathrm{kHz}$. The plot provided the overall frequency dependence that was then analyzed in more detail with nonlinear fits.}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=0.95\linewidth]{report_figures/capacitor_fit.png}
+\caption{\label{fig:capfit} Nonlinear fit of the capacitor-voltage model to the measured capacitor data. The legend identifies the blue markers as the observed capacitor voltage and the red curve as the best-fit line. The data were analyzed using the Lab 7 resonant-circuit expression for $V_C(f)$ with $Q$, $f_0$, and $V_0$ as free parameters. This fit gave $Q_C \approx 8.53$, $f_{0,C} \approx 5188\,\mathrm{Hz}$, and $V_{0,C} \approx 1.052\,\mathrm{V}$.}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=0.95\linewidth]{report_figures/resistor_fit.png}
+\caption{\label{fig:resfit} Nonlinear fit of the resistor-voltage model to the measured resistor data. The legend identifies the blue markers as the observed resistor voltage and the red curve as the best-fit line. The data were analyzed with the theoretical $V_R(f)$ expression to extract the resonance parameters from the measured resistor amplitude. The fit gave $Q_R \approx 8.43$, $f_{0,R} \approx 5177\,\mathrm{Hz}$, and $V_{0,R} \approx 0.1396\,\mathrm{V}$; after correcting by the factor $R_{\mathrm{total}}/R_R \approx 6.30$, the inferred drive amplitude becomes about $0.880\,\mathrm{V}$.}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=0.95\linewidth]{report_figures/phase_fit.png}
+\caption{\label{fig:phasefit} Measured phase shift $\phi$ between the source voltage and the resistor voltage together with the best-fit phase model. The legend identifies the measured phase points and the theoretical fit curve separately. The analysis fit the data to the Lab 7 phase relation $\phi(f)=\arctan(Qf_0/f-Qf/f_0)$, and the phase transition near resonance constrains the resonant frequency directly. The fit gave $Q_\phi \approx 10.08$ and $f_{0,\phi} \approx 5175\,\mathrm{Hz}$, showing that the phase data are consistent with the updated component-based prediction and with the resonance frequencies from the amplitude fits.}
+\end{figure}
+
+\clearpage
+\section{\label{sec:discussion}Discussion}
+This section would compare the fitted values, note that the amplitude fits cluster near $Q \approx 8.4$ to $8.5$ while the phase fit gives $Q \approx 10.1$ and is closest to the updated theoretical value, discuss the corrected resistor-fit amplitude and likely systematic errors, and explain the low- and high-frequency asymptotic behavior of $V_C$ and $V_L$.
+
+\section{\label{sec:conclusion}Conclusion}
+The Lab 7 series LRC circuit showed a clear and internally consistent resonance near $5.18\,\mathrm{kHz}$. The resonance frequencies extracted from the capacitor, resistor, and phase fits agreed within only a few tens of hertz and were close to the updated theoretical value of $5153\,\mathrm{Hz}$ obtained from the measured component values after the equipment change. The amplitude fits gave quality factors near $8.4$ to $8.5$, somewhat below the component-based estimate, while the phase fit gave $Q_\phi \approx 10.08$, in close agreement with $Q_{\mathrm{theory}} \approx 10.22$. The measured voltage curves also showed the expected transition from capacitor-dominated behavior at low frequency to inductor-dominated behavior at high frequency. Overall, the experiment supported the theoretical description of the driven LRC resonator and showed that phase measurements provided the most reliable estimate of the quality factor in this data set.
+
+\end{document}
+%
+% ****** End of file Phys405 Template.tex ******

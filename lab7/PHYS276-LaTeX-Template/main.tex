@@ -1,0 +1,148 @@
+% ****** Start of file Phys405 Template.tex ******
+%
+%   This file uses Version 4.2a of REVTeX by APS, December 2014
+%
+%   Copyright (c) 2014 The American Physical Society.
+%
+%   See the REVTeX 4 README file for restrictions and more information.
+%
+% TeX'ing this file requires that you have AMS-LaTeX 2.0 installed
+% as well as the rest of the prerequisites for REVTeX 4.2
+%
+% See the REVTeX 4 README file
+% It also requires running BibTeX. The commands are as follows:
+%
+%  1)  latex apssamp.tex
+%  2)  bibtex apssamp
+%  3)  latex apssamp.tex
+%  4)  latex apssamp.tex
+%
+\documentclass[%
+ reprint,
+%superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+%\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+%\usepackage[showframe,%Uncomment any one of the following lines to test 
+%%scale=0.7, marginratio={1:1, 2:3}, ignoreall,% default settings
+%%text={7in,10in},centering,
+%%margin=1.5in,
+%%total={6.5in,8.75in}, top=1.2in, left=0.9in, includefoot,
+%%height=10in,a5paper,hmargin={3cm,0.8in},
+%]{geometry}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+
+\title{Introduction to  \LaTeXe for Phys 276}
+% Force line breaks with \\
+\thanks{Students must create an account with Overleaf and use this template to submit the homework in a pdf on elms}%
+
+\author{Phys Major}%
+ \email{Phys.Major@umd.edu}
+\affiliation{%
+ University of Maryland, College Park
+}%
+
+\date{\today}% It is always \today, today,
+             %  but any date may be explicitly specified
+
+\begin{abstract}
+This paper is a template to be used by physics students enrolled in the Phys 276 laboratory course  at UMD. The template uses \LaTeXe \, on the Overleaf platform and the REV\TeX package from the American Physical Society to produce a professional quality document. This format is used to prepare manuscripts for publication in Physical Review Letters and  other {\it APS} journals. You will use this template to type up the assignments associated with Labs 0, 3, 5 and 7.  The first two are homework assignments in which you practice typesetting formulae and inserting a figure into a \LaTeXe document.  The assignments for Lab 5 and 7 are formal homework assignments and worth  10\% of the total score. For Lab 5 you will insert publication-ready figures and write appropriate captions. For Lab 7, you will prepare an abstract. Guidelines for all assignments will be discussed in class. 
+\end{abstract}
+
+%\keywords{Suggested keywords}%Use showkeys class option if keyword
+                              %display desired     
+\maketitle
+
+%\tableofcontents
+
+Sharing work with others is an important skill to acquire for every physicist. The Overleaf platform is uniquely suited to share documents prepared in \LaTeXe \, in a professional way. If you are not familiar with \LaTeXe \, start by looking at this document and learn how to write text and formulae, and how to insert figures. Look carefully at the examples shown, modify them, and see what happens. 
+
+\section{\label{sec:abstract}Abstract}
+An article usually starts with an abstract, which contains concise information on the motivation, the methodology and quantitative results, with uncertainties, of your experiment. Any qualitative conclusions should be avoided, readers are expected to draw their own conclusions. Note the start and end commands for the abstract in this document. The length of the abstract is not prescribed, but generally it contains only half a dozen to a dozen sentences. 
+
+\section{\label{sec:mathmode}Displaying Equations }
+
+\LaTeXe is a powerful editor for typesetting complex mathematical equations. It will take some practice to acquire the proper syntax, but it will be one of the most useful skills to have for technical writing. All special math characters can be typeset in bold, Fraktur or Blackboard using special packages such as amssymb or bm. For more detailed information see the REV\TeX~4.2 template. All necessary packages have been included in the preamble of this template. 
+
+Equations can be displayed inline with text using the \$ delimiters: The energy $E$ carried by a photon is related to its frequency, $\nu$ by $E=h \nu$  where {\it h} is Planck's constant.  Most commonly in Phys 276, equations are displayed numbered in a single-line: 
+\begin{equation}
+L = \frac{\mu_0 n^2 l A}{i} 
+\label{eq:example}  
+\end{equation}
+Displayed math will center by default.  Using a label for your equations (see input for Eq.~(\ref{eq:example})) allows you to reference the equation in the text without knowing what number \TeX\ assigned to it.  
+
+Unnumbered single-line equations can be typeset
+using the \verb+\[+, \verb+\]+ format:
+\[
+c = \sqrt{a^2 + b^2}
+\]
+
+You may also use the \LaTeXe syntax in the markdown cells of the Jupyter notebook to write equations, both inline and in single-line mode. 
+
+\section{\label{sec:figs} Inserting Figures}
+
+Figures should be prepared using a program of your choice (in either pdf or png format) and inserted close to where they are first referred in the text. 
+\begin{figure}[b]
+\includegraphics[width=0.8\linewidth]{block-diagram example3.png}
+% Here is how to import EPS art
+\caption{\label{fig:setup} This is a schematic of the experimental setup used to measure the Compton effect. Use the caption to provide details on the apparatus, on procedures, on complications. It will help you save space in the body of the paper.  }
+\end{figure}
+Prepare your figures carefully, use left and bottom axes only, use labels and units, choose fonts that are clearly legible. Figure captions are very important and should be self-contained. It should be possible to read the caption, look at the figure and extract meaningful information about the experimental procedure, the data shown or the analysis performed. To insert the figure, you must first upload it to Overleaf, and it is simplest if you place it in the same folder as your main `` .tex'' file. 
+
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{FranckHertzFig.png}
+% Here is how to import EPS art
+\caption{\label{fig:rawdata} Sample figure showing a data set from the Franck-Hertz experiment. The figure itself was created using Python. The caption can provide details about the fitting procedure.  In this example, the fit consists of a sum of Gaussians on a quadratic background, and the reduced $\chi^2$ is equal to 9.008. If multiple traces are shown, a legend should be provided on the figure and also explained in the caption. }
+\end{figure}
+
+Preparing a figure for publication is time-consuming, and you must very carefully decide how much information can be displayed in any given figure without it becoming too crowded or unclear. 
+Someone familiar with the topic should be able to look at the figure, read the caption, and understand what the data  represents and how the data were analyzed. When appropriate, include error bars in your figure, or mention that the uncertainties are too small to be visible on the figure. 
+
+Figures, like equations, have a label that can and should be referenced in the text. Both are floating objects, that is \TeX\ places them wherever there is enough space in the document. You can attempt to force placement by adding the desired location 
+immediately after creating the table environment using [b] for bottom of the column, [t] for top of the column, and [h] for''here," provided that there is enough space. 
+
+
+
+
+\section{\label{sec:concl}Concluding Remarks}
+This template is intended to jump start your encounter with \LaTeXe. To become proficient writing scientific texts using this tool, we recommend that you study the  REV\TeX~4.2 template provided on Overleaf.   Make a copy of the document, modify it, and learn to produce any technical document with ease.  You may need to write formal reports in higher level lab classes, for example in Phys375 and Phys405,  using \LaTeXe. 
+ 
+
+
+
+
+
+
+
+
+
+\end{document}
+%
+% ****** End of file Phys405 Template.tex ******
+
